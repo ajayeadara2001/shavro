@@ -13,7 +13,7 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
-
+import { isRestoreExecutionEnabled } from "../services/restoreExecutionPolicy";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import {
@@ -35,7 +35,7 @@ import { useAppTheme } from "../context/ThemeContext";
 import { exportShavroBackupFile } from "../services/backupFileExport";
 import { prepareShavroRestore } from "../services/backupRestore";
 import type { ShavroBackup, ShavroBackupSummary } from "../types/backup";
-
+import FinancialDataSafetyNotice from "../components/FinancialDataSafetyNotice";
 // =========================================
 // CONSTANTS
 // =========================================
@@ -47,8 +47,7 @@ const TABLET_BREAKPOINT = 600;
 
 // Deliberately disabled until disposable-data
 // end-to-end restore testing is complete.
-const RESTORE_EXECUTION_ENABLED = false;
-
+const RESTORE_EXECUTION_ENABLED = isRestoreExecutionEnabled();
 // =========================================
 // TYPES
 // =========================================
@@ -98,7 +97,7 @@ async function applyBackupToActiveStorage(backup: ShavroBackup): Promise<void> {
   // =====================================
 
   const { getShavroStorageMode } =
-    await import("../database/sqliteStorageMode.native");
+    await import("../database/sqliteStorageMode");
 
   const mode = await getShavroStorageMode();
 
@@ -834,6 +833,10 @@ export default function BackupRestoreScreen({
             )}
           </View>
         </View>
+
+        {/* FINANCIAL DATA PROTECTION */}
+
+        <FinancialDataSafetyNotice />
 
         {/* PRIVACY INFORMATION */}
 

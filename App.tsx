@@ -42,11 +42,7 @@ import IncomeDetailsScreen from "./src/screens/IncomeDetailsScreen";
 import ReportsScreen from "./src/screens/ReportsScreen";
 import SettingsScreen from "./src/screens/SettingsScreen";
 import BackupRestoreScreen from "./src/screens/BackupRestoreScreen";
-
-import { recoverInterruptedRestore } from "./src/services/backupRestoreWrite";
-
-import { assertNoPendingRestoreRecovery } from "./src/services/restoreRecoveryState";
-
+import { verifyStartupRecovery } from "./src/services/startupRecovery";
 import type { Expense } from "./src/types/expense";
 import type { Income } from "./src/types/income";
 
@@ -149,27 +145,17 @@ function StartupRecoveryGate() {
     }
 
     try {
-      if (Platform.OS === "web") {
-        // Preserve the existing browser
-        // financial recovery procedure.
-        await recoverInterruptedRestore();
+      // Platform-specific recovery:
+      // Web: startupRecovery.web.ts
+      // Native: startupRecovery.native.ts
 
-        await assertNoPendingRestoreRecovery();
-      } else {
-        // Native recovery includes provider
-        // verification and SQLite safety checks.
-        const { verifyNativeStartupRecovery } =
-          await import("./src/services/nativeStartupRecovery.native");
-
-        await verifyNativeStartupRecovery();
-      }
+      await verifyStartupRecovery();
 
       if (!mountedRef.current) {
         return;
       }
 
-      // Financial records verified.
-      // The main application can now open.
+      // Allow access only after successful recovery.
       setStatus("ready");
     } catch (error) {
       console.error("Shavro startup recovery failed:", error);
@@ -184,8 +170,8 @@ function StartupRecoveryGate() {
           : "Unable to verify saved financial records.",
       );
 
-      // Fail closed: do not display
-      // financial screens on recovery failure.
+      // Prevent financial screens from opening
+      // when recovery verification fails.
       setStatus("error");
     } finally {
       runningRef.current = false;
@@ -944,37 +930,6 @@ function AppContent({ onRestoreSafetyFailure }: AppContentProps) {
 // =========================================
 
 export default function App() {
-  useEffect(() => {
-    if (!__DEV__ || Platform.OS === "web") {
-      return;
-    }
-
-    let mounted = true;
-
-    async function verifySQLite() {
-      try {
-        const { runShavroSQLiteIntegrationCheck } =
-          await import("./src/database/sqliteNativeIntegrationCheck.native");
-
-        const result = await runShavroSQLiteIntegrationCheck();
-
-        if (mounted) {
-          console.log("[Shavro Android SQLite Verification]", result);
-        }
-      } catch (error) {
-        if (mounted) {
-          console.error("[Shavro Android SQLite Verification Failed]", error);
-        }
-      }
-    }
-
-    void verifySQLite();
-
-    return () => {
-      mounted = false;
-    };
-  }, []);
-
   return (
     <SafeAreaProvider>
       <ThemeProvider>

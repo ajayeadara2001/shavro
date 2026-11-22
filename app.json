@@ -9,15 +9,18 @@
     "ios": {
       "supportsTablet": true
     },
+
     "android": {
+      "package": "com.ajayeadara.shavro",
+      "predictiveBackGestureEnabled": false,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
+      }
     },
+
     "web": {
       "output": "single",
       "name": "Shavro — Your Money, Made Simple",
@@ -36,6 +39,11 @@
       "@react-native-community/datetimepicker",
       "expo-sharing",
       "expo-sqlite"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "ebacbda4-800e-489b-af06-386a5ceea9b5"
+      }
+    }
   }
 }

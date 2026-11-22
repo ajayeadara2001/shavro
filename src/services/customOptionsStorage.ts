@@ -7,10 +7,7 @@ import { runFinancialWrite } from "./storageOperationGuard";
 
 import { Platform } from "react-native";
 
-import * as nativeBackend from "./customOptionsStorageBackend.native";
-import * as webBackend from "./customOptionsStorageBackend.web";
-
-const backend = Platform.OS === "web" ? webBackend : nativeBackend;
+import * as backend from "./customOptionsStorageBackend";
 
 export const readCustomOptionsValue = backend.readCustomOptionsValue;
 

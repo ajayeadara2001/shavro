@@ -3,13 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover"
     />
 
-    <!-- Shavro branding -->
     <title>Shavro — Your Money, Made Simple</title>
 
     <meta
@@ -22,17 +20,13 @@
 
     <!-- Progressive Web App -->
     <link rel="manifest" href="/manifest.json" />
-
-    <!-- Browser and iPhone icons -->
     <link rel="icon" type="image/png" href="/icon-192.png" />
-
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Shavro" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
-    <!-- Expo / React Native Web reset -->
     <style id="expo-reset">
       html,
       body {
@@ -56,5 +50,72 @@
     <noscript> You need to enable JavaScript to run Shavro. </noscript>
 
     <div id="root"></div>
+
+    <!-- Shavro V1: Safe PWA update lifecycle -->
+    <script>
+      (function () {
+        if (
+          !("serviceWorker" in navigator) ||
+          window.location.protocol !== "https:"
+        ) {
+          return;
+        }
+
+        function observeRegistration(registration) {
+          if (registration.waiting) {
+            console.info(
+              "[Shavro PWA] Update ready. " +
+                "Close all Shavro tabs when convenient " +
+                "to allow safe activation.",
+            );
+          }
+
+          registration.addEventListener("updatefound", function () {
+            var installing = registration.installing;
+
+            if (!installing) {
+              return;
+            }
+
+            installing.addEventListener("statechange", function () {
+              if (
+                installing.state === "installed" &&
+                navigator.serviceWorker.controller
+              ) {
+                console.info(
+                  "[Shavro PWA] New version installed. " +
+                    "Waiting for existing sessions to close.",
+                );
+              }
+            });
+          });
+        }
+
+        window.addEventListener("load", function () {
+          navigator.serviceWorker
+            .register("/sw.js", {
+              scope: "/",
+              updateViaCache: "none",
+            })
+            .then(function (registration) {
+              console.info(
+                "[Shavro PWA] Offline worker registered:",
+                registration.scope,
+              );
+
+              observeRegistration(registration);
+
+              // Check for a newer worker.
+              // Does not force activation or reload.
+              registration.update().catch(function (error) {
+                console.warn("[Shavro PWA] Update check failed:", error);
+              });
+            })
+            .catch(function (error) {
+              console.error("[Shavro PWA] Registration failed:", error);
+            });
+        });
+      })();
+    </script>
   </body>
 </html>

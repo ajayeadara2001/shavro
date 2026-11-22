@@ -39,3 +39,25 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Environment and local credentials
+.env
+.env.*
+!.env.example
+*.keystore
+
+# Android release artifacts
+*.apk
+*.aab
+
+# Financial backups and local databases
+*.backup
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+*shavro-backup*.json
+
+# Temporary archives and logs
+*.zip
+*.log

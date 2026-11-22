@@ -1,385 +1,543 @@
 # Shavro — Your Money, Made Simple
 
-A modern, cross-platform personal finance application built with **React Native, Expo, and TypeScript**.
+**A simple, accessible, offline-first personal finance tracker built with React Native, Expo, and TypeScript.**
 
-Shavro makes it easier to manage income, track expenses, review financial transactions, and understand spending patterns through a clean, accessible, and responsive interface.
+Shavro helps users record income, manage expenses, review transaction history, understand spending patterns, and export financial records through a clean, responsive interface.
 
-**Project Status:** Active Development  
-**Platforms:** Android, iOS, Web  
-**Storage:** Local-first (AsyncStorage and browser localStorage)  
-**Current Focus:** Cross-platform validation and release readiness
+The project prioritizes financial accuracy, data safety, accessibility, and a consistent experience across mobile and web platforms.
+
+## Project Status
+
+**Version:** 1.0.0 Beta  
+**Framework:** React Native + Expo SDK 58 + TypeScript  
+**Development Status:** Active development and beta testing
+
+| Platform | Status |
+|---|---|
+| Web / PWA | Limited beta tested and deployed |
+| Android | Preview APK successfully built; emulator and device testing pending |
+| iOS native | Native release testing pending |
+| Backend / cloud sync | Not implemented |
+
+### Live Web Beta
+
+**[Open Shavro](https://shavro-v1-test.pages.dev/)**
+
+The current web version is an installable Progressive Web App with offline application support and local financial storage.
+
+**Important:** This is beta software. Use disposable or non-essential financial data. Backup export is supported, but backup restoration is not enabled on the public beta website.
 
 ---
 
-## Overview
-
-Shavro is designed around four principles:
-
-- **Simplicity:** An intuitive experience for first-time users and people of all ages.
-- **Accessibility:** Readable typography, clear labels, comfortable touch targets, and straightforward navigation.
-- **Reliability:** Financial data validation, safe storage operations, automated testing, and protected backup restoration.
-- **Consistency:** Responsive layouts and a familiar experience across mobile and web platforms.
-
-Shavro is currently a local-first application. Financial records are stored on the user's device or within the browser.
-
-No account registration is required for the implemented local functionality.
-
-## Technology Stack
-
-| Technology                     | Purpose                                     |
-| ------------------------------ | ------------------------------------------- |
-| React Native                   | Cross-platform UI development               |
-| Expo                           | Development, bundling, and platform tooling |
-| TypeScript                     | Type-safe application development           |
-| React Hooks                    | Component state and lifecycle management    |
-| AsyncStorage                   | Persistent financial storage on mobile      |
-| Browser localStorage           | Persistent financial storage on web         |
-| Lucide React Native            | Interface icons                             |
-| React Native Safe Area Context | Mobile safe-area handling                   |
-| Expo Document Picker           | Selecting backup files                      |
-| Expo File System               | Reading backup files on mobile              |
-| Jest                           | Automated unit and integration testing      |
-| Expo Metro                     | Web and mobile application bundling         |
-
-## Implemented Features
+## Features
 
 ### 1. Income Management
 
 - Add income transactions.
-- Edit and delete existing income records.
-- Select income categories and payment methods.
+- Edit and delete income records.
+- Select categories and payment methods.
 - Record transaction dates and optional notes.
-- Validate required fields and transaction amounts.
-- Store income records persistently.
-- Display income in transaction history and financial reports.
+- Validate required information and transaction amounts.
+- View income records in history, dashboard summaries, and reports.
 
 ### 2. Expense Management
 
-- Add, edit, and delete expense transactions.
-- Select expense categories and payment methods.
-- Support custom entry names through the **Other** option.
-- Record transaction dates and optional notes.
+- Add, edit, and delete expenses.
+- Categorize expenses.
+- Choose payment methods.
+- Create custom entries using supported "Other" options.
+- Record transaction dates and notes.
 - Validate positive amounts and required fields.
 - Prevent invalid future transaction dates.
-- Store expense records persistently.
-- Display expenses in transaction history and reports.
 
 ### 3. Financial Dashboard
 
-- Total income.
-- Total expenses.
-- Net financial balance.
+- Total recorded income.
+- Total recorded expenses.
+- Net balance.
 - Recent transactions.
-- Clear distinction between income and expenses.
-- Green income indicators and red expense indicators.
-- Responsive mobile and desktop layouts.
-- Financial information refreshed after transaction changes.
+- Green income indicators.
+- Red expense indicators.
+- Responsive layouts for mobile and desktop.
 
-### 4. Transaction History and Filtering
+### 4. Transaction History
 
-- Combined income and expense transaction history.
-- Individual transaction detail screens.
+- Combined income and expense history.
+- Individual transaction details.
 - Edit and delete operations.
-- Transaction categories, amounts, dates, and payment methods.
 - Advanced transaction filtering.
-- Filtered financial information.
-- Navigation between transaction history and individual records.
-
-Transaction filtering is implemented. Further usability and regression checks will continue as part of release preparation.
+- Filtering by supported transaction attributes.
+- Updated financial summaries after changes.
 
 ### 5. Reports and Analytics
 
-Shavro provides visual reports to help users understand their financial activity.
+**Monthly analytics**
 
-**Monthly Reports**
-
-- Income and expense comparisons.
-- Monthly grouped bar charts comparing income and expenses.
+- Income versus expense comparisons.
+- Grouped monthly bar charts.
 - Category-wise expense doughnut charts.
-- Spending amounts and category percentages.
+- Expense amounts and category percentages.
 - Month and year selection.
 
-**Yearly Reports**
+**Yearly analytics**
 
 - Annual expense category breakdowns.
 - Yearly category-wise doughnut charts.
 - Category totals and percentages.
 - Financial trends across 12 months.
 
-The Reports interface is designed to make financial information understandable without requiring spreadsheet knowledge.
-
 ### 6. Excel Export
 
-Shavro supports exporting financial records for external review.
-
 - Export income and expense transactions.
-- Select an explicit **From Date** and **To Date**.
-- Include transactions within the selected date range, including both boundary dates.
-- Include transaction details.
-- Include financial summaries and category breakdowns.
-- Support record keeping and offline financial analysis.
+- Select custom From Date and To Date values.
+- Include transactions within the selected inclusive date range.
+- Include financial summaries, transaction details, and category breakdowns.
 
 ### 7. Custom Categories and Payment Methods
 
-- Support reusable custom categories.
-- Support reusable custom payment methods.
-- Allow user-defined labels for supported **Other** selections.
-- Persist custom entries locally.
-- Apply storage safety checks to category and payment-method operations.
+- Create reusable custom categories.
+- Create reusable payment methods.
+- Support custom labels through selected "Other" options.
+- Store custom entries locally.
+- Protect custom-option storage operations through validation and safety checks.
 
-### 8. Backup & Restore
+### 8. Backup and Restore
 
-Shavro includes a JSON-based backup and restore system to help users protect and recover local financial data.
+Shavro implements a JSON-based backup system.
 
-**Backup Export**
+**Backup export**
 
-- Export expenses, income, custom categories, and payment methods.
-- Generate a structured JSON backup.
-- Download or share the backup using platform-supported capabilities.
-- Preserve transaction information for future restoration.
+- Export income, expenses, custom categories, and custom payment methods.
+- Generate structured JSON backup files.
+- Preserve existing financial records during export.
+- Download or share backup files using supported platform capabilities.
 
-**Backup Validation**
+**Backup validation**
 
-- Select a JSON backup file.
-- Validate backup structure and format.
-- Reject invalid or unsupported backup content.
-- Preview the backup filename, creation date, and record counts.
-- Review a warning before replacing existing records.
+- Select previously exported JSON backups.
+- Validate file structure and supported content.
+- Reject invalid backup files.
+- Preview creation date, filename, and record counts.
 
-**Protected Restoration**
+**Restoration engine**
 
-- Replace supported financial collections from a validated backup.
-- Protect restoration using a recovery journal.
-- Verify written records and restoration completion.
-- Preserve recovery information when an operation cannot be safely completed.
-- Recover supported interrupted restoration states.
-- Block normal financial operations when an unresolved restore state is detected.
-- Refresh application screens after successful restoration.
+The codebase includes protected restore and recovery functionality with:
 
-**Validation Status:** Successful restoration, browser persistence, dashboard refresh, reports, and re-export were verified using disposable browser data. Storage failure and recovery scenarios are also covered by automated tests.
+- Storage operation locking.
+- Recovery journaling.
+- Write verification.
+- Rollback and recovery handling.
+- Interrupted-operation detection.
+- Restore integrity checks.
+- Financial-operation safeguards when recovery remains unresolved.
 
-Full cross-platform restoration validation remains part of release readiness.
+**Current availability**
 
-**Security Note:** JSON backups are not encrypted. Users should store backup files securely and avoid sharing them publicly.
+| Environment | Restore execution |
+|---|---|
+| Public PWA beta | Disabled |
+| Isolated Restore Lab | Enabled for disposable testing |
+| Native Android | Disabled |
+| Native iOS | Disabled |
+
+The isolated Restore Lab successfully completed browser restoration tests, including persistence after refresh.
+
+**Restoration is not available to public beta users.** Exported backups are not encrypted and must be stored securely. A backup file cannot currently be imported into the public beta application to recover data.
 
 ### 9. User Interface and Accessibility
 
 - Light, Dark, and System theme preferences.
-- Responsive Android, iOS, and web layouts.
-- Dedicated desktop navigation sidebar.
-- Mobile bottom navigation.
-- Full-width desktop dashboard layout.
-- Responsive backup and report screens.
-- Readable typography and clearly labeled actions.
-- Comfortable spacing and touch targets.
-- Safe-area support for devices with notches and system navigation areas.
-- Keyboard-aware forms and keyboard dismissal controls.
-- Confirmation dialogs for sensitive operations.
+- Responsive mobile and desktop layouts.
+- Desktop sidebar navigation.
+- Mobile navigation.
+- Readable typography.
+- Labeled actions and icons.
+- Comfortable touch targets.
+- Safe-area support.
+- Keyboard-aware forms.
+- Confirmation dialogs for sensitive actions.
+- Financial-data safety guidance in Backup & Restore.
 
-## Data Storage and Privacy
+---
 
-Shavro follows a **local-first architecture**.
+## Technology Stack
 
-| Platform | Storage              |
-| -------- | -------------------- |
-| Android  | AsyncStorage         |
-| iOS      | AsyncStorage         |
-| Web      | Browser localStorage |
+| Technology | Purpose |
+|---|---|
+| React Native | Cross-platform user interface |
+| Expo SDK 58 | Application framework and tooling |
+| TypeScript | Type-safe development |
+| React Hooks | State and lifecycle management |
+| AsyncStorage | Supported native storage and migration paths |
+| Expo SQLite | Native database functionality and migration development |
+| Browser localStorage | Current web financial storage |
+| Lucide React Native | Interface icons |
+| Expo File System | File handling |
+| Expo Document Picker | Backup file selection |
+| Expo Sharing | Native file-sharing capabilities |
+| Jest | Automated testing |
+| Expo Metro | Application bundling |
+| Workbox | PWA service-worker generation |
+| Cloudflare Pages | Web beta hosting |
+| Expo EAS Build | Android build generation |
+| Git and GitHub | Version control |
 
-Financial information is stored locally rather than synchronized through a cloud backend.
+---
 
-Currently:
+## Storage Architecture and Privacy
 
-- Cloud account synchronization is not implemented.
-- User authentication is not implemented.
-- Local financial records are not automatically transferred between devices.
-- Backup files can contain sensitive financial information and are not encrypted.
+Shavro follows a local-first design.
 
-Users should maintain their own backups and protect access to their devices and exported files.
+**Web**
+
+The current PWA stores financial information in browser localStorage.
+
+Application assets are cached through a Workbox service worker to support offline use.
+
+**Android and iOS**
+
+The native project contains AsyncStorage support, SQLite storage functionality, migration safeguards, and native recovery tests.
+
+The Android SQLite activation and migration behavior still requires verification on an actual Android runtime before public distribution.
+
+### Privacy Principles
+
+- No cloud account is required for implemented local features.
+- Financial transactions are not automatically synchronized between devices.
+- Shavro does not currently provide a financial-data cloud backup.
+- Financial records are stored locally.
+- Exported JSON backups are unencrypted.
+- Browser data removal or storage eviction can cause data loss.
+- Users must independently protect exported backups.
+
+The hosting provider may process technical website request information. Local-first financial storage does not mean all website-related technical data remains exclusively on the device.
+
+---
+
+## Progressive Web App
+
+Shavro's web beta supports:
+
+- Installation from supported browsers.
+- Standalone application display.
+- Offline application reopening after installation and caching.
+- Local transaction persistence.
+- Service-worker-based application asset caching.
+- Versioned application asset updates.
+
+### Production Web Build
+
+From the project directory:
+
+```bash
+npx expo export --platform web
+npx workbox-cli generateSW workbox-config.js
+```
+
+The generated website is located in:
+
+```text
+dist/
+```
+
+The service worker precaches application assets, not financial records or exported backup files.
+
+The project uses a conservative service-worker update strategy. An updated worker may remain waiting while older app tabs are open.
+
+**Warning:** A service-worker update issue was observed and investigated during beta testing. Future update handling remains an area for continued validation.
+
+### Web Deployment
+
+The beta is hosted on Cloudflare Pages.
+
+Production web assets are generated separately from the native Android APK.
+
+Changing the website hostname creates a different browser storage origin. Financial records are not automatically transferred between different origins.
+
+---
+
+## Android Development
+
+### Android Package
+
+```text
+com.ajayeadara.shavro
+```
+
+### Android Preview APK
+
+A signed Android preview APK has been generated successfully using Expo EAS Build.
+
+**Build type:** APK  
+**Build profile:** preview  
+**Distribution:** Internal testing  
+**Status:** Build completed successfully
+
+[View the Android preview build](https://expo.dev/accounts/ajay_eadara/projects/shavro/builds/2cab0270-4334-49ef-8549-b6ed7573f21e)
+
+This APK is a testing build and has not yet been approved for public app-store distribution.
+
+### Generate an Android Preview APK
+
+```bash
+npx eas-cli build --platform android --profile preview
+```
+
+The project uses `eas.json` to configure the APK build profile.
+
+### Android Testing Requirements
+
+Before distributing the native application, verify:
+
+- Installation and startup.
+- Dashboard and navigation.
+- Income and expense persistence.
+- SQLite storage activation and migration behavior.
+- Persistence after force-close and restart.
+- Offline transaction operations.
+- Editing and deletion.
+- Financial totals and reports.
+- Backup export and sharing.
+- Disabled unsupported restore operations.
+- Recovery safeguards.
+- App upgrades without data loss.
+
+Android Studio Emulator is being prepared for native testing.
+
+### Alternative Android Distribution
+
+Uptodown is being evaluated as a potential distribution platform after Android testing is completed.
+
+The Android preview APK is not currently a publicly validated release.
+
+---
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js and npm
-- Git
-- Expo-compatible development environment
-- Android device/emulator, iOS device/simulator, or modern web browser
+- Node.js and npm.
+- Git.
+- Expo-compatible development environment.
+- Modern web browser or Android/iOS development environment.
 
-### Installation
-
-Clone the repository:
+### Clone the Repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/ajayeadara2001/shavro.git
 cd shavro
 ```
 
-Install project dependencies:
+### Install Dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
-Start the Expo development server:
+### Start the Development Server
 
 ```bash
 npx expo start
 ```
 
-Start the web application:
+### Start the Web Application
 
 ```bash
 npx expo start --web
 ```
 
-On Windows PowerShell, `npx.cmd` may be used when PowerShell execution policies prevent `npx.ps1` from running.
-
-## Quality Assurance and Testing
-
-Shavro includes automated tests for financial storage operations, backup restoration, and data recovery behavior.
-
-Testing covers areas such as:
-
-- Income and expense storage.
-- Native and web storage behavior.
-- Restore recovery journals.
-- Restoration rollback.
-- Interrupted restoration recovery.
-- Restore completion and integrity markers.
-- Protection against concurrent storage operations.
-- Custom category and payment-method storage safety.
-- Storage failure scenarios.
-
-### Latest Verified Results
-
-| Check                           | Result      |
-| ------------------------------- | ----------- |
-| TypeScript validation           | Passed      |
-| Automated tests                 | 139 passed  |
-| Jest test suites                | 16 passed   |
-| Expo web production export      | Successful  |
-| Browser backup and restore test | Passed      |
-| Cross-platform release testing  | In progress |
-
-These results describe the latest verified development state, not a guarantee that all production scenarios have been covered.
-
-### TypeScript Validation
-
-```bash
-npx tsc --noEmit
-```
-
-For the currently tested Windows environment using Node.js 26 and TypeScript 6, the following command was used successfully to avoid a TypeScript stack overflow:
-
-```powershell
-node --stack-size=8192 .\node_modules\typescript\bin\tsc --noEmit --incremental false
-```
-
-### Run Automated Tests
-
-```bash
-npx jest --runInBand --no-cache
-```
-
-### Expo Project Health
+### Run Expo Doctor
 
 ```bash
 npx expo-doctor
 ```
 
-### Build the Web Application
+### Run TypeScript Validation
 
 ```bash
-npx expo export --platform web
+npx tsc --noEmit --incremental false
 ```
 
-The successful web export produces a `dist` directory containing the generated web application assets.
+### Run Automated Tests
 
-## Application Architecture
+```bash
+npx jest --runInBand --silent
+```
 
-Shavro separates application responsibilities across several areas:
+On Windows PowerShell, use `npx.cmd` when required by the local execution policy.
 
-- **Screens:** Dashboard, transaction forms, history, reports, settings, and backup management.
-- **Components:** Reusable interface elements and financial visualizations.
-- **Services:** Income and expense persistence, export, backup, restore, and recovery operations.
-- **Types:** TypeScript data models for financial transactions and backups.
-- **Context:** Application theme management.
-- **Constants:** Design values and reusable configuration.
-- **Tests:** Storage behavior, restoration integrity, and failure recovery.
+---
 
-The architecture emphasizes maintainability, testability, and gradual feature development.
+## Testing and Quality Assurance
+
+Shavro includes automated tests covering financial storage, migration, backup restoration, rollback handling, and recovery behavior.
+
+### Latest Verified Results
+
+| Verification | Result |
+|---|---|
+| Expo Doctor | 20/20 checks passed |
+| TypeScript | Passed |
+| Jest test suites | 30 passed |
+| Automated tests | 279 passed |
+| Web production export | Passed |
+| Workbox generation | Passed |
+| iPhone PWA testing | 23/23 manual checks passed |
+| Restore Lab | 8/8 restoration checks passed |
+| PWA update verification | Passed in tested scenarios |
+| Public PWA RC1 verification | 6/6 checks passed |
+| Android EAS APK build | Successful |
+| Android emulator regression | Pending |
+
+### Automated Test Coverage
+
+- Income and expense storage.
+- Web and native storage routing.
+- Custom categories and payment methods.
+- SQLite migration preflight.
+- SQLite data migration.
+- Native SQLite upgrade and reconciliation.
+- Backup validation and restoration.
+- Restore journaling and rollback.
+- Interrupted restoration recovery.
+- Restore integrity and completion checks.
+- Storage operation locks.
+- Persistent storage failure behavior.
+
+Automated tests do not replace physical device or emulator validation.
+
+---
+
+## Dependency Security
+
+The latest reviewed npm audit reported:
+
+- 3 moderate production dependency findings.
+- 27 total dependency findings, including development tooling.
+
+The production findings involve the Expo fingerprinting dependency chain and `minimatch`.
+
+These findings remain unresolved and are being tracked for compatible upstream fixes or further assessment.
+
+Breaking dependency downgrades and forced audit fixes have intentionally been avoided to preserve the tested Expo SDK 58 application.
+
+A successful build or automated test run does not establish that all dependency vulnerabilities have been eliminated.
+
+---
+
+## Project Structure
+
+```text
+shavro/
+├── assets/
+├── public/
+│   ├── index.html
+│   ├── manifest.json
+│   └── PWA icons
+├── src/
+│   ├── components/
+│   ├── constants/
+│   ├── context/
+│   ├── database/
+│   ├── screens/
+│   ├── services/
+│   ├── types/
+│   └── tests within relevant modules
+├── App.tsx
+├── index.ts
+├── app.json
+├── eas.json
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── workbox-config.js
+└── README.md
+```
+
+Generated dependencies and build output are excluded from version control.
+
+---
 
 ## Development Roadmap
 
 ### Completed
 
-- [x] React Native, Expo, and TypeScript setup
+- [x] Cross-platform Expo project setup
 - [x] Income management
 - [x] Expense management
-- [x] Local financial data persistence
-- [x] Financial dashboard
-- [x] Transaction history
+- [x] Dashboard
+- [x] Transaction history and filtering
 - [x] Transaction editing and deletion
-- [x] Advanced transaction filtering
-- [x] Monthly reports and analytics
-- [x] Yearly category-wise analytics
-- [x] Monthly income-versus-expense charts
-- [x] Excel transaction export with custom date ranges
-- [x] Reusable custom categories and payment methods
-- [x] Light, Dark, and System themes
-- [x] Responsive desktop and mobile layouts
+- [x] Monthly and yearly reports
+- [x] Excel export
+- [x] Custom categories and payment methods
 - [x] JSON backup export and validation
-- [x] Protected backup restoration engine
-- [x] Restore recovery and integrity tests
-- [x] Browser restoration end-to-end validation
-- [x] Automated test suite and successful web export
+- [x] Restore recovery engine and automated tests
+- [x] Isolated browser restore validation
+- [x] PWA installation and offline testing
+- [x] Financial-data safety notice
+- [x] Public PWA release-candidate testing
+- [x] EAS project configuration
+- [x] First signed Android preview APK build
 
 ### In Progress
 
-- [ ] Complete Android regression testing
-- [ ] Complete iOS regression testing
-- [ ] Finalize cross-platform Backup & Restore validation
-- [ ] Accessibility verification on physical devices
-- [ ] Large-data performance testing
-- [ ] Production release readiness
+- [ ] Android emulator testing
+- [ ] Native SQLite verification
+- [ ] Android backup export verification
+- [ ] Native upgrade and persistence validation
+- [ ] Beta privacy policy publication
+- [ ] Release security review
+- [ ] Initial Android distribution preparation
 
-### Planned Features
+### Planned
 
-- [ ] Monthly budget management
-- [ ] Recurring income and expenses
+- [ ] Public backup restoration after full safety validation
+- [ ] Android application store distribution
+- [ ] Native iOS release validation
+- [ ] Monthly budgets
+- [ ] Recurring transactions
 - [ ] Savings goals
-- [ ] User authentication
-- [ ] Backend integration
-- [ ] Cloud synchronization
-- [ ] Cross-device data synchronization
-- [ ] Production distribution and release
+- [ ] Optional authentication and cloud features
+- [ ] Optional cross-device synchronization
 
-The roadmap may evolve based on user experience, performance testing, and product priorities.
+---
 
-## Current Limitations
+## Known Limitations
 
-- Financial records are stored locally.
-- Cross-device synchronization is unavailable.
-- Backend authentication has not been implemented.
-- Backup JSON files are not encrypted.
-- Native device regression testing is incomplete.
-- Full production release validation is ongoing.
-- Some planned financial planning features, including budgets and recurring transactions, are not yet implemented.
+- Public beta restoration is disabled.
+- Financial data is stored locally.
+- No automatic cloud backup or synchronization.
+- Exported JSON backups are not encrypted.
+- Browser storage can be cleared or evicted.
+- Native Android data safety remains under testing.
+- Native iOS release validation is incomplete.
+- Dependency advisories remain under review.
+- Long-term application-update compatibility needs continued testing.
 
-## Development Philosophy
+---
 
-Shavro prioritizes:
+## Repository and Project Links
 
-**Financial Accuracy:** Ensure recorded and reported values remain consistent.
+**GitHub:** https://github.com/ajayeadara2001/shavro
 
-**Data Safety:** Protect financial records during normal storage operations and backup restoration.
+**Web Beta:** https://shavro-v1-test.pages.dev/
 
-**Accessibility:** Make financial tracking comfortable for users with different experience levels.
+**Android EAS Project:** https://expo.dev/accounts/ajay_eadara/projects/shavro
 
-**Incremental Development:** Introduce changes in manageable steps while preserving tested functionality.
+---
 
-**Cross-Platform Consistency:** Maintain a familiar experience on Android, iOS, and web.
+## Project Philosophy
+
+**Simplicity:** Make personal finance tracking accessible to first-time users.
+
+**Financial Accuracy:** Keep recorded values and financial summaries consistent.
+
+**Data Safety:** Protect financial information during normal operations, updates, and recovery procedures.
+
+**Accessibility:** Use clear labels, readable typography, and comfortable interaction areas.
+
+**Incremental Development:** Preserve working functionality while introducing thoroughly tested improvements.
 
 ---
 
@@ -387,4 +545,4 @@ Shavro prioritizes:
 
 Built with React Native, Expo, and TypeScript.
 
-_Project Status: Active Development_
+*Project status: V1.0.0 Beta — PWA validated, Android native testing in progress.*
