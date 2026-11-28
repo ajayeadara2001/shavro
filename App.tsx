@@ -185,6 +185,8 @@ function StartupRecoveryGate() {
   useEffect(() => {
     mountedRef.current = true;
 
+    // Async recovery reads device storage; the shared retry handler resets status.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void checkRecovery();
 
     return () => {
@@ -333,7 +335,7 @@ function StartupRecoveryGate() {
               },
             ]}
           >
-            Do not clear Shavro's app data or uninstall the app. Recovery
+            Do not clear Shavro&apos;s app data or uninstall the app. Recovery
             information may be needed to restore your previous financial
             records.
           </Text>
