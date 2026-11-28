@@ -20,7 +20,7 @@ import { Platform } from "react-native";
 
 const RESTORE_LAB_HOSTNAME = "shavro-restore-lab.pages.dev";
 
-const PUBLIC_HOSTNAMES = new Set(["shavro-v1-test.pages.dev"]);
+const PUBLIC_HOSTNAMES = new Set(["shavro.pages.dev", "shavro-v1-test.pages.dev"]);
 
 export type RestoreExecutionEnvironment =
   | "restore-lab"
