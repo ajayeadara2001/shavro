@@ -10,6 +10,7 @@ interface SQLiteRestoreRecoveryRecord {
   startedAt: string;
   status: "pending";
   expectedSnapshot?: FinancialCollections;
+  previousSnapshot?: FinancialCollections;
 }
 
 function parseRecoveryRecord(raw: string): SQLiteRestoreRecoveryRecord {
@@ -93,6 +94,7 @@ export async function assertNoPendingSQLiteRestoreRecovery(): Promise<void> {
 export async function beginSQLiteRestoreRecovery(
   operationId: string,
   expectedSnapshot?: FinancialCollections,
+  previousSnapshot?: FinancialCollections,
 ): Promise<void> {
   if (!operationId.trim()) {
     throw new Error("SQLite restore operation ID is required.");
@@ -107,6 +109,7 @@ export async function beginSQLiteRestoreRecovery(
     status: "pending",
 
     ...(expectedSnapshot !== undefined ? { expectedSnapshot } : {}),
+    ...(previousSnapshot !== undefined ? { previousSnapshot } : {}),
   };
 
   // Build the entire journal before

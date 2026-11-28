@@ -2,7 +2,10 @@ import { Platform } from "react-native";
 
 import type * as SQLite from "expo-sqlite";
 
-import { getPendingSQLiteRestoreRecovery } from "./sqliteRestoreRecovery.native";
+import {
+  getPendingSQLiteRestoreRecovery,
+  finishVerifiedSQLiteRestoreRecovery,
+} from "./sqliteRestoreRecovery.native";
 
 import { validateShavroBackup } from "../utils/backupValidation";
 
@@ -27,6 +30,8 @@ import { runExclusiveStorageOperation } from "../services/storageOperationGuard"
 export type SQLiteReconciliationStatus =
   | "no_pending_restore"
   | "verified_committed"
+  | "verified_rolled_back"
+  | "recovered"
   | "unresolved";
 
 export interface SQLiteReconciliationResult {
@@ -168,14 +173,16 @@ async function readDatabaseCollections(
  *
  * IMPORTANT:
  * - Does not modify financial records.
- * - Does not clear recovery markers.
+ * - Finalization clears only a verified complete-state recovery marker.
  * - Does not change the active provider.
  * - Does not automatically retry a restore.
  *
  * Do not call while already holding
  * runExclusiveStorageOperation().
  */
-export async function reconcilePendingSQLiteRestore(): Promise<SQLiteReconciliationResult> {
+export async function reconcilePendingSQLiteRestore(
+  finalize = false,
+): Promise<SQLiteReconciliationResult> {
   if (Platform.OS === "web") {
     throw new Error("SQLite reconciliation is native-only.");
   }
@@ -213,7 +220,7 @@ export async function reconcilePendingSQLiteRestore(): Promise<SQLiteReconciliat
         };
       }
 
-      const snapshot = pending.expectedSnapshot;
+      let snapshot = pending.expectedSnapshot;
 
       const validated = validateShavroBackup({
         format: "shavro-backup",
@@ -244,7 +251,7 @@ export async function reconcilePendingSQLiteRestore(): Promise<SQLiteReconciliat
       // 3. VALIDATE LOSSLESS ENCODING
       // -----------------------------------
 
-      const expected = encodeAllCollections(snapshot);
+      let expected = encodeAllCollections(snapshot);
 
       const roundTrip = decodeAllCollections(expected);
 
@@ -276,6 +283,36 @@ export async function reconcilePendingSQLiteRestore(): Promise<SQLiteReconciliat
       // -----------------------------------
 
       const actual = await readDatabaseCollections(db);
+
+      // SQLite commits all four collections together. A killed transaction
+      // may leave the complete prior state; verify it against the journal.
+      if (!sameData(actual, expected) && pending.previousSnapshot !== undefined) {
+        const previous = pending.previousSnapshot;
+        const checked = validateShavroBackup({
+          format: "shavro-backup",
+          version: 1,
+          createdAt: pending.startedAt,
+          data: {
+            expenses: previous.expenses,
+            incomes: previous.incomes,
+            customCategories: previous.categories,
+            customPaymentMethods: previous.paymentMethods,
+          },
+        });
+        const encodedPrevious = encodeAllCollections({
+          expenses: checked.data.expenses,
+          incomes: checked.data.incomes,
+          categories: checked.data.customCategories,
+          paymentMethods: checked.data.customPaymentMethods,
+        });
+        if (!sameData(decodeAllCollections(encodedPrevious), previous)) {
+          throw new Error("Previous recovery snapshot is not lossless.");
+        }
+        if (sameData(actual, encodedPrevious)) {
+          snapshot = previous;
+          expected = encodedPrevious;
+        }
+      }
 
       // -----------------------------------
       // 7. COMPARE ALL SQL COLUMNS
@@ -310,7 +347,7 @@ export async function reconcilePendingSQLiteRestore(): Promise<SQLiteReconciliat
       if (
         latestPending === null ||
         latestPending.operationId !== operationId ||
-        !sameData(latestPending.expectedSnapshot, snapshot)
+        !sameData(latestPending, pending)
       ) {
         return {
           status: "unresolved",
@@ -320,11 +357,22 @@ export async function reconcilePendingSQLiteRestore(): Promise<SQLiteReconciliat
       }
 
       // -----------------------------------
-      // 9. SUCCESS — REPORT ONLY
+      // 9. FINALIZE UNDER THE SAME EXCLUSIVE LOCK WHEN REQUESTED
       // -----------------------------------
 
+      if (finalize) {
+        await finishVerifiedSQLiteRestoreRecovery(operationId);
+        return {
+          status: "recovered",
+          operationId,
+          reason: "Verified complete SQLite state and finalized recovery.",
+        };
+      }
+
       return {
-        status: "verified_committed",
+        status: snapshot === pending.previousSnapshot
+          ? "verified_rolled_back"
+          : "verified_committed",
         operationId,
         reason:
           "SQLite data matches the recovery " +
