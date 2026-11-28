@@ -21,7 +21,7 @@ import { reconcilePendingSQLiteRestore } from "../database/sqliteRestoreReconcil
  * - Preserves legacy AsyncStorage recovery.
  * - Never performs legacy rollback in SQLite mode.
  * - Never activates SQLite.
- * - Never clears SQLite recovery markers.
+ * - Finalizes SQLite recovery only after complete-state verification.
  * - Does not modify SQLite financial records.
  *
  * Every failure blocks normal startup.
@@ -60,10 +60,10 @@ export async function verifyNativeStartupRecovery(): Promise<void> {
   await assertShavroStorageWritable();
 
   // =====================================
-  // 3. READ-ONLY RECONCILIATION
+  // 3. VERIFIED RECOVERY FINALIZATION
   // =====================================
 
-  const result = await reconcilePendingSQLiteRestore();
+  const result = await reconcilePendingSQLiteRestore(true);
 
   if (result.status === "verified_committed") {
     throw new Error(
@@ -77,7 +77,7 @@ export async function verifyNativeStartupRecovery(): Promise<void> {
     throw new Error("SQLite restore recovery is unresolved. " + result.reason);
   }
 
-  if (result.status !== "no_pending_restore") {
+  if (result.status !== "no_pending_restore" && result.status !== "recovered") {
     throw new Error("Unexpected SQLite restore recovery state.");
   }
 

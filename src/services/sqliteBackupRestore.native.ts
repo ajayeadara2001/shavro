@@ -488,7 +488,12 @@ export async function restoreSQLiteBackupData(
     // no transaction begins. The marker
     // remains available to block future access.
 
-    await beginSQLiteRestoreRecovery(operationId, source);
+    const previousRows = await readRows(db);
+    const previousSnapshot = decodeAllCollections(previousRows);
+    if (!sameData(encodeAllCollections(previousSnapshot), previousRows)) {
+      throw new Error("Existing SQLite records cannot be journaled losslessly.");
+    }
+    await beginSQLiteRestoreRecovery(operationId, source, previousSnapshot);
     let transactionCompleted = false;
 
     try {

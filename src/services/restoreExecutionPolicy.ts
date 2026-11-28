@@ -12,7 +12,7 @@ import { isBrowserFinancialLockSupported } from "./browserFinancialLock";
  *   isolated, disposable-data testing.
  *
  * NATIVE:
- *   Restore execution remains disabled.
+ *   Restore dispatches to the active storage provider.
  *
  * This hostname restriction is a release
  * configuration safeguard, not an
@@ -58,6 +58,6 @@ export function getRestoreExecutionEnvironment(): RestoreExecutionEnvironment {
 
 export function isRestoreExecutionEnabled(): boolean {
   const environment = getRestoreExecutionEnvironment();
-  return (environment === "restore-lab" || environment === "public-web") &&
+  return (environment === "native" || environment === "restore-lab" || environment === "public-web") &&
     isBrowserFinancialLockSupported();
 }
