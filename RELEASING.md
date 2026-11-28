@@ -13,7 +13,7 @@ npx eas-cli@latest whoami
 npx eas-cli@latest build --platform android --profile release-apk
 ```
 
-Use the existing project `@ajay_eadara/shavro`, app ID `com.ajayeadara.shavro`, name `Shavro`, and existing signing credentials so users can update without uninstalling. Check the final EAS build number; the production profile auto-increments it.
+Use the existing project `@ajay_eadara/shavro`, app ID `com.ajayeadara.shavro`, name `Shavro`, and existing signing credentials so users can update without uninstalling. The APK profile uses the version and Android versionCode committed in app.json; increment them before each release. The separate production store profile auto-increments build numbers. Check the final resolved EAS version.
 
 Wait for success. Download the signed APK and rename it to `Shavro-Make-Your-Money-Easy.apk` without repacking. Verify version, signing continuity, upgrade installation, and SHA-256. Publish a GitHub release tagged to the build's source. Never relabel an old APK as a new version. Expo's generated artifact name is replaced by the friendly GitHub download name.
 
