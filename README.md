@@ -25,7 +25,7 @@ The project prioritizes financial accuracy, data safety, accessibility, and a co
 
 The current web version is an installable Progressive Web App with offline application support and local financial storage.
 
-**Important:** This is beta software. Use disposable or non-essential financial data. Backup export is supported, but backup restoration is not enabled on the public beta website.
+**Backup recovery:** On the updated public web app, choose Backup & Restore, select your JSON backup, review its record counts, then confirm replacement. Export your current records first. The released Android v1.0.0 APK supports backup preview only.
 
 ---
 
@@ -135,14 +135,14 @@ The codebase includes protected restore and recovery functionality with:
 
 | Environment | Restore execution |
 |---|---|
-| Public PWA beta | Disabled |
+| Updated public PWA | Enabled on approved HTTPS hosts in browsers with Web Locks |
 | Isolated Restore Lab | Enabled for disposable testing |
 | Native Android | Disabled |
 | Native iOS | Disabled |
 
 The isolated Restore Lab successfully completed browser restoration tests, including persistence after refresh.
 
-**Restoration is not available to public beta users.** Exported backups are not encrypted and must be stored securely. A backup file cannot currently be imported into the public beta application to recover data.
+Exported JSON backups contain readable financial information. Keep them in a secure location. Restoring replaces the four local collections with the contents of the backup.
 
 ### 9. User Interface and Accessibility
 
@@ -412,12 +412,10 @@ Automated tests do not replace physical device or emulator validation.
 
 The latest reviewed npm audit reported:
 
-- 3 moderate production dependency findings.
-- 27 total dependency findings, including development tooling.
+- Zero findings with `npm audit --omit=dev`.
+- 25 findings when development tooling is included (2 low, 22 moderate, 1 high).
 
-The production findings involve the Expo fingerprinting dependency chain and `minimatch`.
-
-These findings remain unresolved and are being tracked for compatible upstream fixes or further assessment.
+The Expo fingerprinting dependency uses a scoped override for minimatch 11.0.1.
 
 Breaking dependency downgrades and forced audit fixes have intentionally been avoided to preserve the tested Expo SDK 58 application.
 
@@ -492,7 +490,7 @@ Generated dependencies and build output are excluded from version control.
 
 ### Planned
 
-- [ ] Public backup restoration after full safety validation
+- [x] Public web backup restoration with validation and explicit confirmation
 - [ ] Android application store distribution
 - [ ] Native iOS release validation
 - [ ] Monthly budgets
@@ -505,7 +503,7 @@ Generated dependencies and build output are excluded from version control.
 
 ## Known Limitations
 
-- Public beta restoration is disabled.
+- Native backup restoration is disabled in v1.0.0.
 - Financial data is stored locally.
 - No automatic cloud backup or synchronization.
 - Exported JSON backups are not encrypted.
