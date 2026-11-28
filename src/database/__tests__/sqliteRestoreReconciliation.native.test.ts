@@ -269,6 +269,39 @@ function createFakeDatabase() {
 describe("SQLite restore read-only reconciliation", () => {
   let fake: ReturnType<typeof createFakeDatabase>;
 
+  it("finalizes an interrupted committed restore and remains safe on retry", async () => {
+    await beginSQLiteRestoreRecovery("committed", SNAPSHOT);
+    const rows = cloneCollections(fake.rows);
+    expect((await reconcilePendingSQLiteRestore(true)).status).toBe("recovered");
+    expect(await getPendingSQLiteRestoreRecovery()).toBeNull();
+    expect((await reconcilePendingSQLiteRestore(true)).status).toBe("no_pending_restore");
+    expect(fake.rows).toEqual(rows);
+  });
+
+  it("unblocks a rolled back transaction using the complete prior snapshot", async () => {
+    const intended = { ...SNAPSHOT, expenses: [] };
+    await beginSQLiteRestoreRecovery("rolled-back", intended, SNAPSHOT);
+    expect((await reconcilePendingSQLiteRestore(true)).status).toBe("recovered");
+    expect(await getPendingSQLiteRestoreRecovery()).toBeNull();
+    expect(fake.runAsync).not.toHaveBeenCalled();
+    expect(fake.execAsync).not.toHaveBeenCalled();
+  });
+
+  it("retains the journal if data matches neither complete snapshot", async () => {
+    await beginSQLiteRestoreRecovery("mismatch", { ...SNAPSHOT, expenses: [] }, SNAPSHOT);
+    fake.modifyExpenseAmount();
+    expect((await reconcilePendingSQLiteRestore(true)).status).toBe("unresolved");
+    expect(await getPendingSQLiteRestoreRecovery()).not.toBeNull();
+  });
+
+  it("keeps recovery pending when marker removal fails and succeeds on retry", async () => {
+    await beginSQLiteRestoreRecovery("retry-cleanup", SNAPSHOT);
+    jest.mocked(AsyncStorage.removeItem).mockRejectedValueOnce(new Error("storage failed"));
+    expect((await reconcilePendingSQLiteRestore(true)).status).toBe("unresolved");
+    expect(await getPendingSQLiteRestoreRecovery()).not.toBeNull();
+    expect((await reconcilePendingSQLiteRestore(true)).status).toBe("recovered");
+  });
+
   beforeEach(() => {
     jest.resetAllMocks();
     storage.clear();
