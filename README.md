@@ -15,13 +15,13 @@ The project prioritizes financial accuracy, data safety, accessibility, and a co
 | Platform | Status |
 |---|---|
 | Web / PWA | Limited beta tested and deployed |
-| Android | Preview APK successfully built; emulator and device testing pending |
-| iOS native | Native release testing pending |
+| Android | Device testing reported complete by the maintainer. Android release filename: `Shavro-Make-Your-Money-Easy.apk`. |
+| iPhone | Install the live web app in Safari using Share → Add to Home Screen. Native App Store distribution remains separate. |
 | Backend / cloud sync | Not implemented |
 
 ### Live Web Beta
 
-**[Open Shavro](https://shavro-v1-test.pages.dev/)**
+[Open Shavro](https://shavro.pages.dev/). Existing users can continue to [open the original Shavro site](https://shavro-v1-test.pages.dev/) to access records saved at that address. Browser storage is separate for each hostname.
 
 The current web version is an installable Progressive Web App with offline application support and local financial storage.
 
@@ -302,11 +302,11 @@ Before distributing the native application, verify:
 - Recovery safeguards.
 - App upgrades without data loss.
 
-Android Studio Emulator is being prepared for native testing.
+The maintainer reports that device testing is complete. The checklist above also applies to future builds.
 
 ### Alternative Android Distribution
 
-Uptodown is being evaluated as a potential distribution platform after Android testing is completed.
+The planned direct distribution channel is [GitHub Releases](https://github.com/ajayeadara2001/shavro/releases). Select `Shavro-Make-Your-Money-Easy.apk` from the published release assets. The SHA-256 digest of the prepared APK is `9b6c0cdaa5c04cbadba9fb375fc125200ea3882915f160658ad00fc056db777d`.
 
 The Android preview APK is not currently a publicly validated release.
 
@@ -521,7 +521,7 @@ Generated dependencies and build output are excluded from version control.
 
 **GitHub:** https://github.com/ajayeadara2001/shavro
 
-**Web Beta:** https://shavro-v1-test.pages.dev/
+**Web and iPhone:** https://shavro.pages.dev/
 
 **Android EAS Project:** https://expo.dev/accounts/ajay_eadara/projects/shavro
 
@@ -545,4 +545,4 @@ Generated dependencies and build output are excluded from version control.
 
 Built with React Native, Expo, and TypeScript.
 
-*Project status: V1.0.0 Beta — PWA validated, Android native testing in progress.*
+*License: MIT. See [LICENSE](LICENSE) for the full terms and attribution.*

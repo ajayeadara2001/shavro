@@ -1,5 +1,9 @@
 This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
 
+## Release naming
+
+Use Shavro for the installed app name and `Shavro-Make-Your-Money-Easy.apk` for the public Android download. Rename the signed file without repacking it. Keep the current web origin accessible to users with existing local records.
+
 ## Expo has changed — do not trust your training data
 
 Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
