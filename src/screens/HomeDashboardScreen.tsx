@@ -138,6 +138,8 @@ export default function HomeDashboardScreen({
   }, []);
 
   useEffect(() => {
+    // Shared async storage loader also resets loading/error state on retry.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
   }, [load]);
 

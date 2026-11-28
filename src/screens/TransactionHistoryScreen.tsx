@@ -368,6 +368,8 @@ export default function TransactionHistoryScreen({
   }, []);
 
   useEffect(() => {
+    // Shared async storage loader also resets loading/error state on retry.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadTransactions();
   }, [loadTransactions]);
 

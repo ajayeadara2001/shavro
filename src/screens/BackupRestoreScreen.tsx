@@ -70,10 +70,6 @@ interface BackupRestoreScreenProps {
  * Dispatch backup restoration to the
  * correct financial storage provider.
  *
- * The restore UI remains disabled until
- * all provider-specific recovery paths
- * have been verified.
- *
  * Never silently restore into an
  * inactive storage provider.
  */
@@ -112,16 +108,14 @@ async function applyBackupToActiveStorage(backup: ShavroBackup): Promise<void> {
   }
 
   // =====================================
-  // SQLITE — FAIL CLOSED
+  // SQLITE — TRANSACTIONAL RESTORE WITH RECOVERY JOURNAL
   // =====================================
 
   if (mode === "sqlite") {
-    throw new Error(
-      "SQLite backup restoration is not enabled yet. " +
-        "The database restore and interrupted-operation " +
-        "recovery checks must pass before restoration " +
-        "can be activated.",
-    );
+    const { restoreSQLiteBackupData } =
+      await import("../services/sqliteBackupRestore");
+    await restoreSQLiteBackupData(backup);
+    return;
   }
 
   throw new Error("Unknown Shavro storage provider. Restoration blocked.");
