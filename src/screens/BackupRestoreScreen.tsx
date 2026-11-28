@@ -45,8 +45,6 @@ const MAX_BACKUP_FILE_SIZE = 10 * 1024 * 1024;
 const DESKTOP_BREAKPOINT = 1000;
 const TABLET_BREAKPOINT = 600;
 
-// Deliberately disabled until disposable-data
-// end-to-end restore testing is complete.
 const RESTORE_EXECUTION_ENABLED = isRestoreExecutionEnabled();
 // =========================================
 // TYPES
@@ -788,7 +786,7 @@ export default function BackupRestoreScreen({
                   </Text>
                 </TouchableOpacity>
 
-                {/* RESTORE NOW REMAINS DISABLED */}
+                {/* Both entry points require the separate confirmation step. */}
 
                 <TouchableOpacity
                   style={[
@@ -800,9 +798,10 @@ export default function BackupRestoreScreen({
                   accessibilityRole="button"
                   accessibilityLabel="Restore selected backup"
                   accessibilityState={{
-                    disabled: true,
+                    disabled: busy || !RESTORE_EXECUTION_ENABLED,
                   }}
-                  disabled
+                  disabled={busy || !RESTORE_EXECUTION_ENABLED}
+                  onPress={openRestoreConfirmation}
                 >
                   <Upload size={18} color={secondaryColor} />
 
@@ -817,8 +816,9 @@ export default function BackupRestoreScreen({
                 </TouchableOpacity>
 
                 <Text style={[styles.helperText, { color: secondaryColor }]}>
-                  Review the restore confirmation. Financial data replacement
-                  remains disabled until final safety testing.
+                  {RESTORE_EXECUTION_ENABLED
+                    ? "Review the backup, then confirm to replace this device’s financial records."
+                    : "This environment supports backup preview only."}
                 </Text>
               </View>
             )}
