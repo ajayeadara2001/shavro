@@ -77,6 +77,18 @@ describe("Native startup recovery safety", () => {
     jest.mocked(getPersistedShavroStorageMode).mockResolvedValue("sqlite");
   }
 
+  it("continues startup after verified recovery finalizes", async () => {
+    selectSQLite();
+    jest.mocked(reconcilePendingSQLiteRestore).mockResolvedValue({
+      status: "recovered",
+      operationId: "recovered-001",
+      reason: "Verified",
+    });
+    await expect(verifyNativeStartupRecovery()).resolves.toBeUndefined();
+    expect(reconcilePendingSQLiteRestore).toHaveBeenCalledWith(true);
+    expect(assertNoPendingSQLiteRestoreRecovery).toHaveBeenCalledTimes(1);
+  });
+
   // =====================================
   // TEST 1 — LEGACY RECOVERY
   // =====================================

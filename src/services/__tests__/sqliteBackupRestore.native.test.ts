@@ -137,9 +137,15 @@ interface FakeSQLiteDatabase {
 }
 
 function createFakeDatabase() {
+  const original = require("../../database/sqliteFinancialCodec.native").encodeAllCollections({
+    expenses: [{ ...BACKUP.data.expenses[0], id: "old-expense" }],
+    incomes: [{ ...BACKUP.data.incomes[0], id: "old-income" }],
+    categories: [],
+    paymentMethods: [],
+  });
   let state: DatabaseState = {
-    expenses: [{ id: "old-expense", position: 0 }],
-    incomes: [{ id: "old-income", position: 0 }],
+    expenses: original.expenses,
+    incomes: original.incomes,
     custom_categories: [],
     custom_payment_methods: [],
   };
