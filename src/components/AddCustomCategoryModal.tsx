@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 
 import {
   ActivityIndicator,
@@ -71,13 +71,15 @@ export default function AddCustomCategoryModal({
 
   const cleanName = cleanCategoryName(name);
 
-  // Reset form whenever the modal opens.
-  useEffect(() => {
+  // Reset before committing a newly opened form, avoiding a stale frame.
+  const [previousForm, setPreviousForm] = useState({ visible, scope });
+  if (previousForm.visible !== visible || previousForm.scope !== scope) {
+    setPreviousForm({ visible, scope });
     if (visible) {
       setName("");
       setError(null);
     }
-  }, [visible, scope]);
+  }
 
   const closeModal = (): void => {
     if (savingRef.current) {

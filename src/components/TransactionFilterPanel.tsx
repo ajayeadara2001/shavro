@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 
 import {
   Keyboard,
@@ -138,23 +138,24 @@ export default function TransactionFilterPanel({
 
   const activeCount = countActiveFilters(filters);
 
-  // Synchronize amount inputs when applied filters
-  // change externally or when Clear All is used.
-  useEffect(() => {
-    setMinAmountInput(formatAmountDraft(filters.minAmount));
-  }, [filters.minAmount]);
-
-  useEffect(() => {
-    setMaxAmountInput(formatAmountDraft(filters.maxAmount));
-  }, [filters.maxAmount]);
-
-  useEffect(() => {
-    setStartDateInput(filters.startDate ?? "");
-  }, [filters.startDate]);
-
-  useEffect(() => {
-    setEndDateInput(filters.endDate ?? "");
-  }, [filters.endDate]);
+  // Synchronize only changed applied fields before paint. Preserve other
+  // drafts while the user edits them, including incomplete decimal input.
+  const [previousFilters, setPreviousFilters] = useState(filters);
+  if (previousFilters !== filters) {
+    setPreviousFilters(filters);
+    if (previousFilters.minAmount !== filters.minAmount) {
+      setMinAmountInput(formatAmountDraft(filters.minAmount));
+    }
+    if (previousFilters.maxAmount !== filters.maxAmount) {
+      setMaxAmountInput(formatAmountDraft(filters.maxAmount));
+    }
+    if (previousFilters.startDate !== filters.startDate) {
+      setStartDateInput(filters.startDate ?? "");
+    }
+    if (previousFilters.endDate !== filters.endDate) {
+      setEndDateInput(filters.endDate ?? "");
+    }
+  }
 
   // Validate the actual text visible in the inputs.
   const amountRangeInvalid = useMemo(() => {

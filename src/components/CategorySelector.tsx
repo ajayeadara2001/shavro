@@ -168,6 +168,8 @@ export default function CategorySelector({
   }, [categoryScope]);
 
   useEffect(() => {
+    // Synchronizes with asynchronous device storage, not derived props.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadCustomCategories();
   }, [loadCustomCategories]);
 
