@@ -29,9 +29,9 @@ Run lint and typecheck before declaring any task done.
 
 ## Navigation & Routing
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
+- Preserve navigation in `App.tsx`, supporting types in `src/navigator`, screens in `src/screens`, and the `index.ts` entry point.
+- Preserve fonts and visual design. Do not migrate to Expo Router during maintenance or release work.
+- Treat financial records and recovery journals as user data. Use existing storage-operation guards and fail closed when recovery cannot verify a complete state.
 
 ## Building with EAS
 
