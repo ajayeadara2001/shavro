@@ -1,10 +1,11 @@
 import { Platform } from "react-native";
+import { isBrowserFinancialLockSupported } from "./browserFinancialLock";
 
 /**
  * Shavro V1 — Backup Restore Execution Policy
  *
  * PUBLIC PWA:
- *   Restore execution remains disabled.
+ *   Restore execution requires a recognized HTTPS origin and Web Locks.
  *
  * RESTORE LAB:
  *   Restore execution is enabled for
@@ -56,5 +57,7 @@ export function getRestoreExecutionEnvironment(): RestoreExecutionEnvironment {
 }
 
 export function isRestoreExecutionEnabled(): boolean {
-  return getRestoreExecutionEnvironment() === "restore-lab";
+  const environment = getRestoreExecutionEnvironment();
+  return (environment === "restore-lab" || environment === "public-web") &&
+    isBrowserFinancialLockSupported();
 }
