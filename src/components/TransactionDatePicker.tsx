@@ -1,6 +1,5 @@
 import React, {
   useMemo,
-  useRef,
   useState,
 } from 'react';
 
@@ -68,7 +67,7 @@ export default function TransactionDatePicker({
   const [showPicker, setShowPicker] =
     useState(false);
 
-  const webInputRef = useRef<any>(null);
+  const [webFocused, setWebFocused] = useState(false);
 
   const today = new Date();
 
@@ -90,8 +89,8 @@ export default function TransactionDatePicker({
     }
   };
 
-  const handleWebDateChange = (event: any) => {
-    const dateString = event.target.value;
+  const handleWebDateChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const dateString = event.currentTarget.value;
 
     if (!dateString) {
       return;
@@ -116,24 +115,17 @@ export default function TransactionDatePicker({
     }
   };
 
-  const openWebCalendar = () => {
-    const input = webInputRef.current;
-
-    if (!input) {
-      return;
-    }
-
+  const openWebCalendar = (event: React.MouseEvent<HTMLInputElement>) => {
+    const input = event.currentTarget;
+    // A real tap focuses the input and opens the iOS picker. showPicker()
+    // is only an enhancement for desktop browsers; on iOS it can be a no-op.
     if (typeof input.showPicker === 'function') {
       try {
         input.showPicker();
-        return;
       } catch {
-        // Fall back to focusing the input.
+        // Keep the input's normal click/focus behavior when unsupported.
       }
     }
-
-    input.focus();
-    input.click();
   };
 
   return (
@@ -144,13 +136,10 @@ export default function TransactionDatePicker({
 
       {Platform.OS === 'web' ? (
         <View style={styles.webContainer}>
-          <Pressable
-            style={styles.webField}
-            onPress={openWebCalendar}
-            accessibilityRole="button"
-            accessibilityLabel={
-              `Select transaction date, ${formatDate(value)}`
-            }
+          <View
+            style={[styles.webField, webFocused && { borderColor: colors.primary }]}
+            aria-hidden={true}
+            pointerEvents="none"
           >
             <CalendarDays
               size={20}
@@ -160,25 +149,32 @@ export default function TransactionDatePicker({
             <Text style={styles.dateText}>
               {formatDate(value)}
             </Text>
-          </Pressable>
+          </View>
 
           {React.createElement('input', {
-            ref: webInputRef,
             type: 'date',
             value: toLocalDateString(value),
             max: toLocalDateString(today),
             'aria-label': 'Choose transaction date',
             onChange: handleWebDateChange,
+            onClick: openWebCalendar,
+            onFocus: () => setWebFocused(true),
+            onBlur: () => setWebFocused(false),
             style: {
               position: 'absolute',
-              right: 0,
-              bottom: 0,
-              width: 1,
-              height: 1,
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              minWidth: 0,
+              boxSizing: 'border-box',
               opacity: 0,
               border: 'none',
               padding: 0,
-              pointerEvents: 'none',
+              margin: 0,
+              // Avoid iPhone's focus zoom without changing the visible text.
+              fontSize: 16,
+              cursor: 'pointer',
+              colorScheme: isDark ? 'dark' : 'light',
             },
           })}
         </View>
