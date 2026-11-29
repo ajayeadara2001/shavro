@@ -14,6 +14,8 @@ Share the short public address. Cloudflare URLs with generated prefixes identify
 
 The source is **1.0.1**. See [CHANGELOG.md](CHANGELOG.md) and [RELEASING.md](RELEASING.md). GitHub commits, Cloudflare deployments, and Expo builds are separate operations: a commit does not update an installed APK or create an Expo build.
 
+The 29 November web compatibility fix makes the date field directly tappable on iPhone Safari without changing the design. Its checks pass 290 tests; income and expense edits also persist after reload in mobile-width browser testing. Physical iPhone confirmation remains separate. To receive a web update, open Shavro online, close all Shavro tabs and the Home Screen app, then reopen it. Do not clear site data to update: records are stored locally.
+
 Android **1.0.1** is available from [the release page](https://github.com/ajayeadara2001/shavro/releases/tag/v1.0.1), with native restore and verified recovery after interrupted SQLite restores. The signed APK keeps the same application ID and signing certificate as 1.0.0, with versionCode 2. The current web app is deployed at the short address above.
 
 Validation: 284 tests passed, TypeScript passed, Expo Doctor passed 20/20 checks, and dependency auditing reported zero known vulnerabilities. Lint has zero errors and 76 nonblocking warnings. All 15 deployed web files were verified against the built bundle. The new APK's signature, package identity, build number, and non-debuggable configuration were verified; physical-device testing of this exact APK remains a separate check from the earlier device testing.

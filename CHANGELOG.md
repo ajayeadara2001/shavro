@@ -1,5 +1,13 @@
 # Changelog
 
+## Web compatibility fix — 29 November 2026
+
+- Make the transaction date field directly tappable in iPhone Safari and the installed web app. Previously a one-pixel input relied on `showPicker()`, which can silently do nothing on iOS.
+- Preserve the existing calendar icon, fonts, layout, local-date handling, and future-date validation. The native Android/iOS picker is unchanged.
+- Add DOM regression coverage for missing, no-op, and throwing picker APIs, keyboard focus, leap days, and invalid/future dates.
+- Validation: 290 tests across 31 suites, TypeScript, production web export, and lint with zero errors. At a 390-pixel browser viewport, income and expense date edits persisted after reload. A physical iPhone check remains required; desktop mobile sizing is not an iOS Safari test.
+- This is a web/PWA update. The signed Android 1.0.1 APK remains the existing verified release.
+
 ## 1.0.1 — release, 29 November 2026
 
 - Enable native backup restoration through the active storage provider.

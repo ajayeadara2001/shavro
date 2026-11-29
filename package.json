@@ -42,7 +42,18 @@
     "eas-build-pre-install": "npm install --global npm@11.20.0"
   },
   "jest": {
-    "preset": "jest-expo"
+    "projects": [
+      {
+        "displayName": "native",
+        "preset": "jest-expo",
+        "testPathIgnorePatterns": ["/node_modules/", "\\.dom\\.test\\."]
+      },
+      {
+        "displayName": "web",
+        "preset": "jest-expo/web",
+        "testMatch": ["**/*.dom.test.[jt]s?(x)"]
+      }
+    ]
   },
   "private": true,
   "packageManager": "npm@11.20.0",
