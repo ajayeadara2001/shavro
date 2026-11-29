@@ -38,12 +38,14 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "test:restore": "jest backupRestoreWrite.test.ts --runInBand",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "eas-build-pre-install": "npm install --global npm@11.20.0"
   },
   "jest": {
     "preset": "jest-expo"
   },
   "private": true,
+  "packageManager": "npm@11.20.0",
   "overrides": {
     "glob@>=9 <14.0.2": "14.0.2",
     "minimatch@>=7 <11.0.1": "11.0.1",

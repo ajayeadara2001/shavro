@@ -11,6 +11,7 @@
       }
     },
     "production": {
+      "node": "26.13.1",
       "autoIncrement": true
     },
     "release-apk": {

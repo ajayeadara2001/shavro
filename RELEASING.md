@@ -4,6 +4,8 @@
 
 Start from master, run `npm ci`, and review the diff. Preserve fonts and design. Run TypeScript, Jest, Expo lint, Expo Doctor, and `npm audit`. Resolve or document findings; an audit is not a guarantee against all defects.
 
+Release builds pin Node 26.13.1 and npm 11.20.0 to match local dependency validation. The EAS pre-install hook selects npm before the clean install. Expo's default npm 10.9.10 rejected the npm 11 lockfile's dependency overrides; do not remove the toolchain pins without verifying a clean cloud install.
+
 On the exact signed artifact, verify export/restore, restart persistence, editing/deleting, reports, and Excel export. Use disposable data for interruption tests. Test normal startup and unresolved recovery. Never erase a recovery journal to make a test pass.
 
 ## Android APK
