@@ -14,7 +14,9 @@ Share the short public address. Cloudflare URLs with generated prefixes identify
 
 The source is **1.0.1**. See [CHANGELOG.md](CHANGELOG.md) and [RELEASING.md](RELEASING.md). GitHub commits, Cloudflare deployments, and Expo builds are separate operations: a commit does not update an installed APK or create an Expo build.
 
-The existing Android 1.0.0 release supports JSON export and backup preview. Version 1.0.1 adds native restore and verified recovery after interrupted SQLite restores. Check the GitHub release version before installing; a source version does not prove its APK has been published.
+Android **1.0.1** is available from [the release page](https://github.com/ajayeadara2001/shavro/releases/tag/v1.0.1), with native restore and verified recovery after interrupted SQLite restores. The signed APK keeps the same application ID and signing certificate as 1.0.0, with versionCode 2. The current web app is deployed at the short address above.
+
+Validation: 284 tests passed, TypeScript passed, Expo Doctor passed 20/20 checks, and dependency auditing reported zero known vulnerabilities. Lint has zero errors and 76 nonblocking warnings. All 15 deployed web files were verified against the built bundle. The new APK's signature, package identity, build number, and non-debuggable configuration were verified; physical-device testing of this exact APK remains a separate check from the earlier device testing.
 
 The free distribution route is the web/PWA plus a downloadable Android APK, subject to hosting free-tier limits. This repository does not claim an App Store or Google Play listing. Native store distribution is separate from the iPhone PWA.
 
