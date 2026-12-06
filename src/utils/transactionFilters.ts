@@ -1,5 +1,36 @@
 import type { Transaction } from "../types/transaction";
 
+export interface CategoryNameMaps {
+  incomeCategories: Record<string, string>;
+  expenseCategories: Record<string, string>;
+}
+
+function categoryLabel(transaction: Transaction, names: CategoryNameMaps): string {
+  const id = transaction.data.categoryId;
+  const labels = transaction.type === "INCOME"
+    ? names.incomeCategories : names.expenseCategories;
+  return (labels[id] ?? id.replace(/[-_]/g, " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase())).trim().replace(/\s+/g, " ");
+}
+
+// Filter keys describe labels, not persisted IDs. Existing records remain intact.
+function categoryFilterKey(transaction: Transaction, names: CategoryNameMaps): string {
+  return `category:${categoryLabel(transaction, names).normalize("NFC").toLowerCase()}`;
+}
+
+export function getCategoryFilterOptions(
+  transactions: Transaction[],
+  names: CategoryNameMaps,
+): { id: string; name: string }[] {
+  const options = new Map<string, string>();
+  for (const transaction of transactions) {
+    const key = categoryFilterKey(transaction, names);
+    if (!options.has(key)) options.set(key, categoryLabel(transaction, names));
+  }
+  return Array.from(options, ([id, name]) => ({ id, name }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
 export type TransactionTypeFilter = "ALL" | "INCOME" | "EXPENSE";
 
 export type TransactionSortOption =
@@ -157,6 +188,7 @@ function matchesPaymentMethod(
 export function filterTransactions(
   transactions: Transaction[],
   filters: TransactionFilters,
+  categoryNames?: CategoryNameMaps,
 ): Transaction[] {
   const filtered = transactions.filter((transaction) => {
     const item = transaction.data;
@@ -198,7 +230,9 @@ export function filterTransactions(
     }
 
     // 4. Category
-    if (filters.categoryId !== null && item.categoryId !== filters.categoryId) {
+    const category = categoryNames
+      ? categoryFilterKey(transaction, categoryNames) : item.categoryId;
+    if (filters.categoryId !== null && category !== filters.categoryId) {
       return false;
     }
 
