@@ -75,10 +75,15 @@ describe('web transaction date input', () => {
     expect(onChange).toHaveBeenLastCalledWith(new Date(2024, 1, 29));
   });
 
-  it('ignores clearing, invalid days and future dates', () => {
+  it('accepts future calendar days without a maximum date', () => {
+    expect(input.hasAttribute('max')).toBe(false);
+    changeDate('2099-12-31');
+    expect(onChange).toHaveBeenLastCalledWith(new Date(2099, 11, 31));
+  });
+
+  it('ignores clearing and invalid days', () => {
     changeDate('');
     changeDate('2024-02-30');
-    changeDate('9999-12-31');
     expect(onChange).not.toHaveBeenCalled();
   });
 });
