@@ -69,8 +69,6 @@ export default function TransactionDatePicker({
 
   const [webFocused, setWebFocused] = useState(false);
 
-  const today = new Date();
-
   const handleNativeChange = (
     _event: unknown,
     selectedDate?: Date
@@ -81,9 +79,7 @@ export default function TransactionDatePicker({
 
     if (
       selectedDate &&
-      !Number.isNaN(selectedDate.getTime()) &&
-      toLocalDateString(selectedDate) <=
-      toLocalDateString(new Date())
+      !Number.isNaN(selectedDate.getTime())
     ) {
       onChange(selectedDate);
     }
@@ -108,8 +104,7 @@ export default function TransactionDatePicker({
 
     if (
       !Number.isNaN(selected.getTime()) &&
-      toLocalDateString(selected) === dateString &&
-      dateString <= toLocalDateString(new Date())
+      toLocalDateString(selected) === dateString
     ) {
       onChange(selected);
     }
@@ -154,7 +149,6 @@ export default function TransactionDatePicker({
           {React.createElement('input', {
             type: 'date',
             value: toLocalDateString(value),
-            max: toLocalDateString(today),
             'aria-label': 'Choose transaction date',
             onChange: handleWebDateChange,
             onClick: openWebCalendar,
@@ -207,7 +201,6 @@ export default function TransactionDatePicker({
                   ? 'spinner'
                   : 'default'
               }
-              maximumDate={today}
               themeVariant={
                 isDark ? 'dark' : 'light'
               }
