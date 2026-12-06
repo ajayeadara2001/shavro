@@ -179,13 +179,6 @@ export default function AddExpenseScreen({
 
     const selectedDate = formatLocalDate(transactionDate);
 
-    const today = formatLocalDate(new Date());
-
-    if (selectedDate > today) {
-      showMessage("Invalid Date", "Future transaction dates are not allowed.");
-      return;
-    }
-
     // Preserve custom category and payment IDs.
     // Manual names apply only to Other.
     const input: CreateExpenseInput = {

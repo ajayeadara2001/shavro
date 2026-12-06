@@ -186,14 +186,6 @@ export default function AddIncomeScreen({
 
     const selectedDate = formatLocalDate(transactionDate);
 
-    if (selectedDate > formatLocalDate(new Date())) {
-      showMessage(
-        "Invalid Date",
-        "Please select a date that is not in the future.",
-      );
-      return;
-    }
-
     // Preserve custom IDs exactly.
     // Save manual method name only for "Other".
     const input: CreateIncomeInput = {

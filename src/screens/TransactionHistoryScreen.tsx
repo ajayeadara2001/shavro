@@ -48,6 +48,7 @@ import {
   type TransactionFilters,
   defaultTransactionFilters,
   filterTransactions,
+  getCategoryFilterOptions,
   countActiveFilters,
   resetTransactionFilters,
 } from "../utils/transactionFilters";
@@ -176,35 +177,6 @@ function getIncomeCategoryName(income: Income, names: CustomNameMaps): string {
   return (
     names.incomeCategories[income.categoryId] ?? formatName(income.categoryId)
   );
-}
-
-// Available category filter options.
-// Preserve existing filter behavior.
-function getAvailableCategories(
-  transactions: Transaction[],
-  names: CustomNameMaps,
-): FilterOption[] {
-  const categories = new Map<string, string>();
-
-  transactions.forEach((transaction) => {
-    const id = transaction.data.categoryId;
-
-    const name =
-      transaction.type === "INCOME"
-        ? (names.incomeCategories[id] ?? formatName(id))
-        : (names.expenseCategories[id] ?? formatName(id));
-
-    if (!categories.has(id)) {
-      categories.set(id, name);
-    }
-  });
-
-  return Array.from(categories.entries())
-    .map(([id, name]) => ({
-      id,
-      name,
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name));
 }
 
 // Keep existing expense-payment filtering.
@@ -379,7 +351,7 @@ export default function TransactionHistoryScreen({
   );
 
   const categories = useMemo(
-    () => getAvailableCategories(transactions, customNames),
+    () => getCategoryFilterOptions(transactions, customNames),
     [transactions, customNames],
   );
 
@@ -389,8 +361,8 @@ export default function TransactionHistoryScreen({
   );
 
   const filteredTransactions = useMemo(
-    () => filterTransactions(transactions, filters),
-    [transactions, filters],
+    () => filterTransactions(transactions, filters, customNames),
+    [transactions, filters, customNames],
   );
 
   const activeFilterCount = useMemo(
