@@ -2,19 +2,19 @@
   "expo": {
     "name": "Shavro",
     "slug": "shavro",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.ajayeadara.shavro",
-      "buildNumber": "2"
+      "buildNumber": "3"
     },
 
     "android": {
       "package": "com.ajayeadara.shavro",
-      "versionCode": 2,
+      "versionCode": 3,
       "predictiveBackGestureEnabled": false,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",

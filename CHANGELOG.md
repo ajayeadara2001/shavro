@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.2 — release candidate, 5 December 2026
+
+- Show one history filter for categories with matching names across income and expenses, ignoring case and extra spaces. Selecting it includes both types; type and date filters still apply. Existing category IDs and financial records are preserved.
+- Allow future transaction dates when adding or editing income and expenses on web, Android, and iOS. Future entries are ordinary records included in matching totals and reports, with no reminders or separate planned status.
+- Preserve fonts, layout, and the iPhone date-input interaction fix.
+- Validation: 297 tests across 32 suites; TypeScript and lint passed with zero errors. Signed Android 1.0.1 remains the published release until the new build is verified and published.
+- Updated build dependencies. Production dependency audit reports no known vulnerabilities; the full development audit still reports 20 moderate findings through older test-only glob dependencies. No forced major-version dependency changes were applied.
+- Browser checks confirmed that matching income/expense category names appear once, both records match that filter, type filtering still works, and future-dated edits survive reload. Existing saved records and totals remain intact.
+
 ## Web compatibility fix — 29 November 2026
 
 - Make the transaction date field directly tappable in iPhone Safari and the installed web app. Previously a one-pixel input relied on `showPicker()`, which can silently do nothing on iOS.
